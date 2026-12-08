@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zavixo Cards | Send Invite Cards</title>
+  <style>
+    :root {
+      --bg: #07030e;
+      --panel: rgba(20, 9, 38, 0.92);
+      --border: rgba(168, 85, 247, 0.32);
+      --accent: #a855f7;
+      --accent-2: #e879f9;
+      --text: #f3e8ff;
+      --muted: #b794f4;
+      --green: #34d399;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      width: 100%;
+      max-width: 980px;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      color: #e9d5ff;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b0417;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-2);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .preset-btn {
+      background: rgba(88, 28, 135, 0.45);
+      color: #e9d5ff;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #fff;
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-secondary {
+      background: rgba(59, 7, 100, 0.6);
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--green);
+      min-height: 20px;
+    }
+
+    .tip {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Zavixo Invite Cards</h1>
+    <p>Make a black &amp; purple Zavixo card and send it straight to a friend via Gmail.</p>
+  </header>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>1. Build Your Card</h2>
+
+      <label>Quick Presets</label>
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="applyPreset('all')">Games, AI Assistant — Try Now!</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('fc')">Zavx Footy Manager</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ai')">Zavixo AI</button>
+      </div>
+
+      <label for="toEmail">Friend's Gmail</label>
+      <input id="toEmail" type="email" placeholder="friend@gmail.com" />
+
+      <label for="fromName">Your Name (Optional)</label>
+      <input id="fromName" type="text" placeholder="e.g., Zavx" oninput="drawCard()" />
+
+      <label for="cardHeadline">Headline</label>
+      <input id="cardHeadline" type="text" value="Games, AI Assistant — Try Now!" oninput="drawCard()" />
+
+      <label for="cardBody">Message</label>
+      <textarea id="cardBody" rows="3" oninput="drawCard()">Jump into Zavixo for instant browser games, AI assistant tools, and Zavx Footy Manager. Try now!</textarea>
+
+      <label for="cardLink">Link on Card</label>
+      <select id="cardLink" onchange="drawCard()">
+        <option value="https://zavx.pages.dev">zavx.pages.dev (Portal)</option>
+        <option value="https://zavxmanager.pages.dev">zavxmanager.pages.dev (Footy Manager)</option>
+        <option value="https://zavxai.pages.dev">zavxai.pages.dev (Zavixo AI)</option>
+      </select>
+
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="openInGmail()">Send via Gmail</button>
+        <button type="button" class="btn btn-secondary" onclick="copyCardImage()">Copy Card</button>
+        <button type="button" class="btn btn-secondary" onclick="downloadCard()">Save PNG</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Live Preview</h2>
+      <canvas id="cardCanvas" width="760" height="440"></canvas>
+      <p class="tip">
+        Click <strong>Copy Card</strong>, then <strong>Send via Gmail</strong>—your friend's address, subject, and links open in Gmail, and you can paste the card image right into the email with <code>Ctrl+V</code> or <code>Cmd+V</code>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("cardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const PRESETS = {
+      all: {
+        headline: "Games, AI Assistant — Try Now!",
+        body: "Jump into Zavixo for instant browser games, AI assistant tools, and Zavx Footy Manager. Try now!",
+        link: "https://zavx.pages.dev"
+      },
+      fc: {
+        headline: "Zavx Footy Manager — Try Now!",
+        body: "Start as a newly promoted side, build your squad, and push for promotion or Europe.",
+        link: "https://zavxmanager.pages.dev"
+      },
+      ai: {
+        headline: "Zavixo AI Assistant — Try Now!",
+        body: "Fast browser AI for answers, brainstorming, and quick help. Try now!",
+        link: "https://zavxai.pages.dev"
+      }
+    };
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      document.getElementById("cardHeadline").value = p.headline;
+      document.getElementById("cardBody").value = p.body;
+      document.getElementById("cardLink").value = p.link;
+      drawCard();
+    }
+
+    function wrapText(text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currentY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[i] + " ";
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    function drawCard() {
+      const headline = document.getElementById("cardHeadline").value || "Games, AI Assistant — Try Now!";
+      const body = document.getElementById("cardBody").value || "";
+      const link = document.getElementById("cardLink").value;
+      const from = document.getElementById("fromName").value.trim();
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#080312");
+      grad.addColorStop(0.55, "#1d083f");
+      grad.addColorStop(1, "#3b0764");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const glow = ctx.createRadialGradient(630, 95, 10, 630, 95, 220);
+      glow.addColorStop(0, "rgba(232, 121, 249, 0.34)");
+      glow.addColorStop(1, "rgba(232, 121, 249, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.45)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+      ctx.fillStyle = "rgba(168, 85, 247, 0.25)";
+      ctx.fillRect(46, 44, 165, 34);
+      ctx.fillStyle = "#e879f9";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("ZAVIXO CARD", 60, 66);
+
+      if (from) {
+        ctx.fillStyle = "#c084fc";
+        ctx.font = "600 16px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`From ${from}`, canvas.width - 48, 66);
+        ctx.textAlign = "left";
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 34px sans-serif";
+      wrapText(headline, 46, 135, canvas.width - 92, 42);
+
+      ctx.fillStyle = "#e9d5ff";
+      ctx.font = "400 20px sans-serif";
+      wrapText(body, 46, 225, canvas.width - 92, 30);
+
+      ctx.fillStyle = "#9333ea";
+      ctx.fillRect(46, 338, canvas.width - 92, 54);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 19px sans-serif";
+      ctx.fillText(`Try now: ${link.replace("https://", "")}`, 66, 372);
+    }
+
+    function openInGmail() {
+      const to = document.getElementById("toEmail").value.trim();
+      const headline = document.getElementById("cardHeadline").value.trim();
+      const body = document.getElementById("cardBody").value.trim();
+      const link = document.getElementById("cardLink").value;
+      const from = document.getElementById("fromName").value.trim();
+
+      const subject = `${headline} — Zavixo`;
+      const emailBody =
+`${headline}
+
+${body}
+
+Try now: ${link}
+Portal: https://zavx.pages.dev
+Footy Manager: https://zavxmanager.pages.dev
+Zavixo AI: https://zavxai.pages.dev${from ? `\n\nFrom: ${from}` : ""}`;
+
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      document.getElementById("statusMsg").textContent = "Opened Gmail compose window.";
+    }
+
+    async function copyCardImage() {
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        document.getElementById("statusMsg").textContent = "Copied card image! Paste into Gmail with Ctrl+V or Cmd+V.";
+      } catch {
+        document.getElementById("statusMsg").textContent = "Clipboard image copy isn't supported here—use Save PNG instead.";
+      }
+    }
+
+    function downloadCard() {
+      const a = document.createElement("a");
+      a.download = "zavixo-card.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      document.getElementById("statusMsg").textContent = "Saved zavixo-card.png.";
+    }
+
+    drawCard();
+  </script>
+</body>
+</html>
